@@ -30,11 +30,11 @@ async function main() {
     const existing = await db.user.findUnique({ where: { email } });
     if (existing) {
       // Não sobrescreve a senha de uma conta existente; apenas garante o papel de admin.
-      await db.user.update({ where: { email }, data: { role: "ADMIN", status: "APPROVED" } });
+      await db.user.update({ where: { email }, data: { role: "ADMIN", status: "APPROVED", emailVerifiedAt: existing.emailVerifiedAt ?? new Date() } });
       console.log(`Usuário existente promovido a ADMIN: ${email}`);
     } else {
       await db.user.create({
-        data: { name, email, passwordHash: await hashPassword(password), role: "ADMIN", status: "APPROVED", purpose: "Administrador inicial" },
+        data: { name, email, passwordHash: await hashPassword(password), role: "ADMIN", status: "APPROVED", emailVerifiedAt: new Date(), purpose: "Administrador inicial" },
       });
       console.log(`Administrador criado: ${email}`);
     }
