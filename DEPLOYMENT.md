@@ -8,7 +8,7 @@ Este guia não escolhe um provedor nem presume credenciais. A implantação só 
 - PostgreSQL 14+ com backups automáticos e acesso de rede restrito.
 - HTTPS obrigatório.
 - Proxy reverso/edge confiável que remova cabeçalhos de IP enviados pelo cliente e defina `x-real-ip` ou `x-forwarded-for` corretamente.
-- E-mail transacional com domínio verificado no Resend.
+- E-mail transacional com domínio verificado no Resend (necessário apenas para recuperação de senha).
 
 ## 2. Variáveis obrigatórias
 
@@ -17,8 +17,8 @@ Configure no gerenciador de segredos do provedor, nunca no repositório:
 - `DATABASE_URL`: conexão PostgreSQL de produção.
 - `AUTH_SECRET`: segredo aleatório forte com pelo menos 32 caracteres. Gere um segredo exclusivo para produção.
 - `APP_URL`: URL canônica pública com HTTPS, sem caminho adicional.
-- `RESEND_API_KEY`: chave privada do Resend.
-- `EMAIL_FROM`: remetente em domínio verificado.
+- `RESEND_API_KEY`: chave privada do Resend (para recuperação de senha).
+- `EMAIL_FROM`: remetente em domínio verificado (para recuperação de senha).
 - `NEXT_PUBLIC_APP_NAME`: nome público da aplicação.
 - `RETENTION_AUDIT_DAYS`: prazo aprovado para auditoria (padrão técnico 180 dias; validar com a política real).
 - `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`: usar somente na criação inicial do administrador. Remover a senha do ambiente após o seed.
@@ -30,7 +30,7 @@ Configure no gerenciador de segredos do provedor, nunca no repositório:
 3. Executar `npm ci`.
 4. Executar `npm run db:deploy` para aplicar migrations.
 5. Na primeira instalação, configurar as variáveis do administrador e executar `npm run db:seed`.
-6. Confirmar que o administrador consegue entrar e que a conta está marcada com e-mail confirmado.
+6. Confirmar que o administrador consegue entrar.
 
 Não execute `prisma migrate dev` em produção.
 
@@ -40,12 +40,7 @@ O rate limit da aplicação depende do IP do cliente. O servidor Node não pode 
 
 ## 5. E-mail
 
-Verifique o domínio remetente no Resend e configure SPF/DKIM conforme as instruções do provedor. Teste:
-- confirmação de cadastro;
-- reenvio de confirmação;
-- recuperação de senha;
-- links expirados e já utilizados;
-- entrega em caixas de diferentes provedores.
+Verifique o domínio remetente no Resend e configure SPF/DKIM conforme as instruções do provedor para habilitar a recuperação de senha por e-mail. Teste o envio e a expiração dos links de recuperação.
 
 Não abra cadastro público se o envio de e-mail não estiver funcionando.
 
@@ -53,7 +48,6 @@ Não abra cadastro público se o envio de e-mail não estiver funcionando.
 
 - Abrir página inicial e aviso de privacidade sem autenticação.
 - Confirmar que páginas internas redirecionam visitantes não autenticados.
-- Confirmar que usuário não verificado não pode ser aprovado nem entrar.
 - Confirmar que usuário suspenso perde todas as sessões.
 - Testar headers CSP, HSTS, X-Frame-Options, nosniff e Referrer-Policy no domínio final.
 - Verificar que fontes e recursos legítimos não são bloqueados pela CSP.
