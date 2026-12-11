@@ -24,7 +24,7 @@ Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 | Comando | O que faz |
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js (o `build` roda `prisma generate` antes) |
-| `npm run lint` / `typecheck` | ESLint / TypeScript |
+| `npm run lint` / `typecheck` / `test` | ESLint / TypeScript / testes automatizados |
 | `npm run db:migrate` | Cria/aplica migrações em desenvolvimento |
 | `npm run db:deploy` | Aplica migrações existentes |
 | `npm run db:seed` | Cria/promove o administrador inicial |
