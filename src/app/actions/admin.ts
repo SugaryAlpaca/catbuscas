@@ -20,7 +20,7 @@ async function review(
   if (id === admin.id) return; // admin não altera o próprio status
 
   const result = await db.user.updateMany({
-    where: { id, status: { in: allowedFrom }, ...(status === "APPROVED" ? { emailVerifiedAt: { not: null } } : {}) },
+    where: { id, status: { in: allowedFrom } },
     data: { status, reviewedAt: new Date(), reviewedById: admin.id },
   });
   if (result.count === 1) {
