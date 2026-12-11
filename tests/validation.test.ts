@@ -60,5 +60,5 @@ test("aceita solicitação válida", () => {
     confirmPassword: "SenhaSegura123!",
   });
   assert.equal(result.success, true);
-  if (result.success) assert.equal(result.data.email, "teste@example.com");
+  if (result.success) assert.equal(result.data.email, "teste@exemplo.com");
 });
