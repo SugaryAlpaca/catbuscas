@@ -28,7 +28,7 @@ export default function Home() {
         <div className="section-heading"><div><div className="eyebrow">AMBIENTE DE TRABALHO</div><h2>Módulos da plataforma</h2></div><span className="muted">Estrutura inicial</span></div>
         <div className="module-grid">{modules.map(({icon: Icon, title, desc}) => <article className="module-card" key={title}><div className="module-icon"><Icon size={20}/></div><h3>{title}</h3><p>{desc}</p><span className="coming">EM DESENVOLVIMENTO</span></article>)}</div>
       </section>
-      <footer><span>{APP_NAME} © {new Date().getFullYear()}</span><span>Uso responsável de dados • Segurança • Transparência</span></footer>
+      <footer><span>{APP_NAME} © {new Date().getFullYear()}</span><span>Uso responsável de dados • Segurança • Transparência · <Link href="/privacidade">Privacidade</Link></span></footer>
     </main>
   );
 }
