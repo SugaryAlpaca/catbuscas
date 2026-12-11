@@ -14,7 +14,7 @@ type RateLimitResult = {
  * esses cabeçalhos de clientes que conseguem alcançar o Node diretamente.
  */
 export async function checkRateLimit(
-  scope: "login" | "access-request",
+  scope: string,
   maxAttempts: number,
   windowSeconds: number,
 ): Promise<RateLimitResult> {
