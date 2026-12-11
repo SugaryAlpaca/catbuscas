@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { AppHeader } from "@/components/app-header";
-import { requireUser } from "@/lib/session";
+import { Brand } from "@/components/brand";
 
 export const metadata = { title: "Privacidade" };
 
 export default async function PrivacyPage() {
-  const user = await requireUser();
-  return <main className="dashboard-shell">
-    <AppHeader name={user.name} isAdmin={user.role === "ADMIN"}/>
+  return <main className="landing">
+    <header className="topbar"><Brand/><Link href="/solicitar-acesso" className="text-link">Solicitar acesso</Link></header>
     <article className="dash-content legal-content">
       <div className="eyebrow">TRANSPARÊNCIA</div>
       <h1>Privacidade e proteção de dados</h1>
@@ -23,7 +21,7 @@ export default async function PrivacyPage() {
       <h2>Contato do controlador</h2>
       <p>Controlador, contato de privacidade e eventual encarregado: <strong>preencher antes da produção</strong>.</p>
       <p className="muted">Este texto é um modelo técnico inicial e não substitui a definição jurídica das operações reais de tratamento.</p>
-      <Link href="/dashboard" className="text-link">Voltar ao painel</Link>
+      <Link href="/" className="text-link">Voltar ao início</Link>
     </article>
   </main>;
 }
