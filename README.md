@@ -20,7 +20,7 @@ npm run dev
 ```
 Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 
-## Scripts
+## E-mail transacional\nA confirmação de e-mail e a recuperação de senha usam a API do Resend. Configure `APP_URL` com a URL pública HTTPS, `RESEND_API_KEY` e `EMAIL_FROM` com um domínio verificado no Resend. Sem essas variáveis, o envio não funciona e a aplicação não deve ser publicada como cadastro aberto.\n\n## Segurança da conta\n- Novos cadastros precisam confirmar o e-mail antes de serem aprovados.\n- Links de confirmação expiram em 24 horas e links de recuperação em 30 minutos; ambos são de uso único.\n- A troca e recuperação de senha encerram todas as sessões existentes.\n- A política em `/privacidade` é um modelo inicial: preencher controlador, contato, bases legais, fornecedores e prazos reais antes de produção.\n\n## Scripts
 | Comando | O que faz |
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js (o `build` roda `prisma generate` antes) |
@@ -57,7 +57,7 @@ Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 - Limpe periodicamente sessões expiradas com `DELETE FROM "Session" WHERE "expiresAt" < NOW();`. Buckets expirados de rate limit são removidos durante as verificações de autenticação.
 
 ## Ainda pendente
-Recuperação/troca de senha, confirmação de e-mail, testes automatizados versionados, política de privacidade/retenção e revisão operacional de produção. Nenhum módulo de consulta deve ser conectado antes de documentar finalidade, fonte autorizada e base legal.
+Revisão jurídica da política de privacidade, definição dos prazos e canal de direitos dos titulares, rotina operacional de retenção e revisão de produção. Nenhum módulo de consulta deve ser conectado antes de documentar finalidade, fonte autorizada e base legal.
 
 ## Dados e privacidade
 Aplicar minimização de dados, controle de acesso, retenção limitada, segurança e transparência conforme a LGPD. Não integrar bases vazadas nem fontes sem autorização; cada conector deve documentar finalidade e base legal.
