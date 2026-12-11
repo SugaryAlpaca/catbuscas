@@ -23,7 +23,8 @@ export function LoginForm() {
       <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autoComplete="email" required />
       <label htmlFor="password">Senha</label>
       <input id="password" name="password" type="password" placeholder="Sua senha" autoComplete="current-password" required />
-      {state.message && <p className="form-error" role="alert">{state.message}</p>}\n      <p className="auth-bottom"><a href="/esqueci-senha">Esqueci minha senha</a></p>
+      {state.message && <p className="form-error" role="alert">{state.message}</p>}
+      <p className="auth-bottom"><a href="/esqueci-senha">Esqueci minha senha</a></p>
       <button className="button full" type="submit" disabled={pending}>
         {pending ? "Entrando..." : "Entrar"}
       </button>
