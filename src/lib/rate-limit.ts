@@ -34,6 +34,8 @@ export async function checkRateLimit(
 
   const now = new Date();
   const proposedReset = new Date(now.getTime() + windowSeconds * 1000);
+  await db.rateLimitBucket.deleteMany({ where: { resetAt: { lt: now } } });
+
   const rows = await db.$queryRaw<Array<{ count: number; resetAt: Date }>>`
     INSERT INTO "RateLimitBucket" ("key", "count", "resetAt", "updatedAt")
     VALUES (${key}, 1, ${proposedReset}, ${now})
