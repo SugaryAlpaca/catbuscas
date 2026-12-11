@@ -12,10 +12,10 @@ type Company = {
   logradouro?: string; numero?: string; bairro?: string; cep?: string;
 };
 
-const digits = (value: string) => value.replace(/\\D/g, "");
+const digits = (value: string) => value.replace(/\D/g, "");
 function validCnpj(value: string) {
   const cnpj = digits(value);
-  if (cnpj.length !== 14 || /^(\\d)\\1+$/.test(cnpj)) return false;
+  if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
   const calc = (base: string, weights: number[]) => {
     const sum = [...base].reduce((total, n, i) => total + Number(n) * weights[i], 0);
     const rest = sum % 11;
@@ -26,9 +26,9 @@ function validCnpj(value: string) {
   return cnpj.endsWith(String(first) + String(second));
 }
 function normalizeDomain(value: string) {
-  const cleaned = value.trim().replace(/^https?:\\/\\//i, "").split("/")[0].split(":")[0].toLowerCase();
+  const cleaned = value.trim().replace(/^https?:\/\//i, "").split("/")[0].split(":")[0].toLowerCase();
   if (!cleaned || cleaned.length > 253 || !cleaned.includes(".")) return "";
-  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$/.test(cleaned)) return "";
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(cleaned)) return "";
   return cleaned;
 }
 
@@ -49,7 +49,7 @@ export function ModuleWorkspace({ moduleKey, title, description }: {
   const [reportTitle, setReportTitle] = useState("Relatório de pesquisa");
   const [message, setMessage] = useState("");
 
-  const emailValid = useMemo(() => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email.trim()), [email]);
+  const emailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()), [email]);
   const urlValid = useMemo(() => {
     try { const parsed = new URL(url.trim()); return ["http:", "https:"].includes(parsed.protocol) && !!parsed.hostname.includes("."); }
     catch { return false; }
@@ -89,7 +89,7 @@ export function ModuleWorkspace({ moduleKey, title, description }: {
       "Gerado localmente pelo Catbuscas.",
       "Fontes e resultados devem ser conferidos antes de qualquer decisão.",
       "", notes.trim() || "Nenhuma anotação adicionada.",
-    ].join("\\n");
+    ].join("\n");
     const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
     const href = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
