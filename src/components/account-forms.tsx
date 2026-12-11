@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { changePasswordAction, requestPasswordResetAction, requestVerificationEmailAction, resetPasswordAction, verifyEmailAction } from "@/app/actions/account";
+import { changePasswordAction, requestPasswordResetAction, resetPasswordAction } from "@/app/actions/account";
 import type { FormState } from "@/lib/validation";
 
 const initial: FormState = {};
@@ -34,15 +34,6 @@ export function ResetPasswordForm({ token }: { token: string }) {
   </form>;
 }
 
-export function VerifyEmailForm({ token }: { token: string }) {
-  const [state, action, pending] = useActionState(verifyEmailAction, initial);
-  return <form className="auth-form" action={action}>
-    <input type="hidden" name="token" value={token}/>
-    <Result state={state}/>
-    <button className="button full" disabled={pending}>{pending ? "Confirmando..." : "Confirmar e-mail"}</button>
-  </form>;
-}
-
 export function ChangePasswordForm() {
   const [state, action, pending] = useActionState(changePasswordAction, initial);
   return <form className="auth-form" action={action}>
@@ -54,15 +45,5 @@ export function ChangePasswordForm() {
     <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
     <Result state={state}/>
     <button className="button full" disabled={pending}>{pending ? "Atualizando..." : "Alterar senha"}</button>
-  </form>;
-}
-
-export function ResendVerificationForm() {
-  const [state, action, pending] = useActionState(requestVerificationEmailAction, initial);
-  return <form className="auth-form" action={action}>
-    <label htmlFor="resend-email">E-mail cadastrado</label>
-    <input id="resend-email" name="email" type="email" autoComplete="email" maxLength={254} required />
-    <Result state={state}/>
-    <button className="button button-ghost full" disabled={pending}>{pending ? "Enviando..." : "Reenviar confirmação"}</button>
   </form>;
 }

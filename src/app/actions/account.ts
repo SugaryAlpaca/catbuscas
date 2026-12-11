@@ -49,36 +49,6 @@ export async function resetPasswordAction(_prev: FormState, formData: FormData):
 }
 
 
-export async function requestVerificationEmailAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const limit = await checkRateLimit("verification-resend", 3, 60 * 60);
-  if (!limit.allowed) return { message: "Muitas solicitações. Tente novamente mais tarde." };
-  const parsed = emailSchema.safeParse(formData.get("email"));
-  if (!parsed.success) return { message: "Informe um e-mail válido." };
-  const user = await db.user.findUnique({ where: { email: parsed.data }, select: { id: true, name: true, email: true, emailVerifiedAt: true, status: true } });
-  if (user && !user.emailVerifiedAt && user.status !== "SUSPENDED") {
-    try {
-      await issueAccountToken(user, "VERIFY_EMAIL");
-    } catch (error) {
-      console.error("verification resend failed", error);
-      return { message: "Não conseguimos enviar o e-mail agora. A equipe técnica foi avisada; tente novamente mais tarde." };
-    }
-  }
-  return { ok: true, message: "Se houver uma conta pendente de confirmação para esse e-mail, enviaremos um novo link." };
-}
-
-export async function verifyEmailAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const limit = await checkRateLimit("email-verification", 10, 60 * 60);
-  if (!limit.allowed) return { message: "Muitas tentativas. Tente novamente mais tarde." };
-  const raw = formData.get("token");
-  if (typeof raw !== "string") return { message: "Link inválido ou expirado." };
-  const token = await consumeAccountToken(raw, "VERIFY_EMAIL");
-  if (!token) return { message: "Link inválido, expirado ou já utilizado." };
-  await db.user.update({ where: { id: token.userId }, data: { emailVerifiedAt: new Date() } });
-  await db.accountToken.deleteMany({ where: { userId: token.userId, purpose: "VERIFY_EMAIL" } });
-  await audit("EMAIL_VERIFIED", token.userId);
-  return { ok: true, message: "E-mail confirmado. Sua solicitação seguirá para análise administrativa." };
-}
-
 export async function changePasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await getCurrentUser();
   if (!user) return { message: "Faça login novamente para alterar sua senha." };

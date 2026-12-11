@@ -6,7 +6,6 @@ import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { burnPasswordCheck, hashPassword, verifyPassword } from "@/lib/password";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { issueAccountToken } from "@/lib/account-tokens";
 import { createSession, destroySession, getCurrentUser } from "@/lib/session";
 import { loginSchema, requestAccessSchema, type FormState } from "@/lib/validation";
 
@@ -38,11 +37,6 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
     return { message: GENERIC_LOGIN_ERROR };
   }
 
-  if (!user.emailVerifiedAt) {
-    await audit("LOGIN_BLOCKED_UNVERIFIED", user.id);
-    return { message: "Confirme seu e-mail pelo link enviado antes de entrar." };
-  }
-
   if (user.status !== "APPROVED") {
     await audit("LOGIN_BLOCKED_STATUS", user.id, user.status);
     const messages = {
@@ -67,7 +61,7 @@ export async function logoutAction(): Promise<void> {
 
 const REQUEST_RECEIVED: FormState = {
   ok: true,
-  message: "Solicitação recebida. Se o endereço puder ser utilizado, enviaremos um link de confirmação. Confira também a caixa de spam ou solicite o reenvio na página de confirmação.",
+  message: "Solicitação recebida! Sua conta ficará pendente até a equipe administrativa analisar e aprovar o cadastro.",
 };
 
 export async function requestAccessAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -94,18 +88,10 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
 
   try {
     const created = await db.user.create({
-      data: { name, email, purpose, passwordHash, status: "PENDING", role: "USER" },
+      data: { name, email, purpose, passwordHash, status: "PENDING", role: "USER", emailVerifiedAt: new Date() },
       select: { id: true, name: true, email: true },
     });
     await audit("ACCESS_REQUESTED", created.id);
-    try {
-      await issueAccountToken(created, "VERIFY_EMAIL");
-    } catch (error) {
-      console.error("verification email failed", error);
-      return {
-        message: "Sua solicitação foi registrada, mas não conseguimos enviar o e-mail de confirmação. A equipe técnica foi avisada; tente solicitar o reenvio mais tarde.",
-      };
-    }
   } catch (error) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
       throw error;
