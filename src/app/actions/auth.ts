@@ -67,8 +67,7 @@ export async function logoutAction(): Promise<void> {
 
 const REQUEST_RECEIVED: FormState = {
   ok: true,
-  message:
-    "Solicitação recebida. Enviamos um link de confirmação para seu e-mail. Confirme o endereço; depois, a equipe administrativa analisará o cadastro.",
+  message: "Solicitação recebida. Se o endereço puder ser utilizado, enviaremos um link de confirmação. Confira também a caixa de spam ou solicite o reenvio na página de confirmação.",
 };
 
 export async function requestAccessAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -93,7 +92,6 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
   const { name, email, purpose, password } = parsed.data;
   const passwordHash = await hashPassword(password);
 
-  let verificationEmailSent = false;
   try {
     const created = await db.user.create({
       data: { name, email, purpose, passwordHash, status: "PENDING", role: "USER" },
@@ -102,7 +100,6 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
     await audit("ACCESS_REQUESTED", created.id);
     try {
       await issueAccountToken(created, "VERIFY_EMAIL");
-      verificationEmailSent = true;
     } catch (error) {
       console.error("verification email failed", error);
     }
@@ -111,8 +108,5 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
       throw error;
     }
   }
-  return verificationEmailSent ? REQUEST_RECEIVED : {
-    ok: true,
-    message: "Solicitação recebida. Se o envio automático não funcionar, abra a página de confirmação e solicite o reenvio do link.",
-  };
+  return REQUEST_RECEIVED;
 }

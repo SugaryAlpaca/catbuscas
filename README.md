@@ -55,7 +55,7 @@ As consultas externas dependem da disponibilidade e dos termos dos provedores. N
 |---|---|---|
 | `/` | público | Página inicial |
 | `/solicitar-acesso` | público | Solicitação de cadastro (`PENDING`) |
-| `/login` | público | Login |
+| `/login` | público | Login |\n| `/esqueci-senha` | público | Solicitar recuperação de senha |\n| `/redefinir-senha` | público | Definir nova senha com token válido |\n| `/verificar-email` | público | Confirmar ou reenviar confirmação de e-mail |\n| `/conta` | conta autenticada | Alterar senha e gerenciar a conta |
 | `/dashboard` | conta `APPROVED` | Painel com quatro módulos |
 | `/admin` | `ADMIN` | Aprovação e gestão de contas |
 
