@@ -29,3 +29,24 @@
 @media(max-width:800px){.request-card{flex-direction:column}.dash-top .nav-actions{gap:12px}}
 
 .form-success{margin:8px 0 0;color:#43d69a;font-size:12px;line-height:1.5}.legal-content{max-width:850px}.legal-content h2{font:600 19px 'Space Grotesk';margin:30px 0 8px}.legal-content p{max-width:780px;color:#aab9ce;font-size:13px;line-height:1.8}.auth-bottom a{color:#75b2ff}
+
+/* Ferramentas dos módulos */
+.module-link{display:block;color:inherit;text-decoration:none}
+.module-link:hover{border-color:#4389ef}
+.module-open{display:inline-flex;align-items:center;gap:6px;margin-top:17px;color:#79b6ff;font-size:9px;font-weight:700;letter-spacing:.12em}
+.tool-panel{max-width:850px;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111c2c,#0c1421)}
+.tool-panel h2{font:600 20px 'Space Grotesk';margin:0 0 8px}
+.tool-panel>.muted{max-width:700px}
+.tool-form{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:24px;max-width:560px}
+.tool-form label{color:#c5d1e2;font-size:12px;font-weight:600;margin-top:8px}
+.tool-form input,.tool-form textarea{width:100%;border:1px solid #293950;border-radius:8px;background:#0a111d;color:#edf4ff;padding:13px 14px;font:13px 'DM Sans';outline:none}
+.tool-form input:focus,.tool-form textarea:focus{border-color:#4389ef;box-shadow:0 0 0 3px #4389ef20}
+.tool-form textarea{resize:vertical;line-height:1.65}
+.tool-form .button{margin-top:8px}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.result-item{min-width:0;padding:13px;border:1px solid #26374f;border-radius:9px;background:#0b1422}
+.result-item span{display:block;margin-bottom:6px;color:#8093ad;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.result-item strong{display:block;color:#e2edfc;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.search-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tool-panel .notice{max-width:760px}
+@media(max-width:520px){.tool-panel{padding:19px 15px}.result-grid{grid-template-columns:1fr}.search-links{flex-direction:column;align-items:stretch}.search-links .button{width:100%}}
