@@ -5,6 +5,9 @@ Fundação de uma plataforma web com identidade dark e **acesso restrito com apr
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · CSS próprio · PostgreSQL · Prisma 7 · Lucide React · Zod
 
+## Documentação
+- [Implantação e operação em produção](DEPLOYMENT.md)
+
 ## Requisitos
 - Node.js 20.9+ e npm
 - PostgreSQL 14+ (ou Docker, usando o `docker-compose.yml` incluído)
