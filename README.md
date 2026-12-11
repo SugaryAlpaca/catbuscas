@@ -23,11 +23,11 @@ npm run dev
 Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 
 ## E-mail transacional
-A confirmação de e-mail e a recuperação de senha usam a API do Resend. Configure `APP_URL` com a URL pública HTTPS, `RESEND_API_KEY` e `EMAIL_FROM` com um domínio verificado no Resend. Sem essas variáveis, o envio não funciona e a aplicação não deve ser publicada como cadastro aberto.
+A recuperação de senha usa a API do Resend. Configure `APP_URL` com a URL pública HTTPS, `RESEND_API_KEY` e `EMAIL_FROM` com um domínio verificado no Resend. O cadastro não depende de confirmação por e-mail; toda solicitação continua sujeita à aprovação administrativa.
 
 ## Segurança da conta
-- Novos cadastros precisam confirmar o e-mail antes de serem aprovados.
-- Links de confirmação expiram em 24 horas e links de recuperação em 30 minutos; ambos são de uso único.
+- Novos cadastros ficam pendentes e só podem acessar a plataforma após aprovação administrativa.
+- Links de recuperação de senha expiram em 30 minutos e são de uso único.
 - A troca e recuperação de senha encerram todas as sessões existentes.
 - A política em `/privacidade` é um modelo inicial: preencher controlador, contato, bases legais, fornecedores e prazos reais antes de produção.
 
@@ -55,7 +55,7 @@ O validador de CNPJ segue o formato alfanumérico de 14 posições (12 caractere
 |---|---|---|
 | `/` | público | Página inicial |
 | `/solicitar-acesso` | público | Solicitação de cadastro (`PENDING`) |
-| `/login` | público | Login |\n| `/esqueci-senha` | público | Solicitar recuperação de senha |\n| `/redefinir-senha` | público | Definir nova senha com token válido |\n| `/verificar-email` | público | Confirmar ou reenviar confirmação de e-mail |\n| `/conta` | conta autenticada | Alterar senha e gerenciar a conta |
+| `/login` | público | Login |\n| `/esqueci-senha` | público | Solicitar recuperação de senha |\n| `/redefinir-senha` | público | Definir nova senha com token válido |\n| `/verificar-email` | redirecionamento | Redireciona para o login (confirmação desativada) |\n| `/conta` | conta autenticada | Alterar senha e gerenciar a conta |
 | `/dashboard` | conta `APPROVED` | Painel com quatro módulos |
 | `/admin` | `ADMIN` | Aprovação e gestão de contas |
 
