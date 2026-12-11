@@ -1,7 +1,6 @@
 # Catbuscas
 
-Fundação de uma plataforma web com identidade dark e **acesso restrito com aprovação administrativa**.
-Plataforma de pesquisa em fontes abertas e autorizadas, com acesso restrito e aprovação administrativa.
+Plataforma de pesquisa em fontes abertas e autorizadas, com identidade visual própria e **acesso restrito mediante aprovação administrativa**.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · CSS próprio · PostgreSQL · Prisma 7 · Lucide React · Zod
 
@@ -42,6 +41,14 @@ A confirmação de e-mail e a recuperação de senha usam a API do Resend. Confi
 | `npm run db:seed` | Cria/promove o administrador inicial |
 | `npm run db:studio` | Prisma Studio |
 | `npm run db:cleanup` | Remove sessões/tokens/buckets expirados e auditoria fora do prazo |
+
+## Módulos disponíveis
+- **Empresas:** consulta de cadastro de pessoa jurídica por CNPJ via BrasilAPI.
+- **OSINT:** consulta RDAP de domínios e atalhos para buscadores públicos.
+- **Validações:** verificações locais de CNPJ, e-mail e URL.
+- **Relatórios:** editor local com exportação Markdown.
+
+As consultas externas dependem da disponibilidade e dos termos dos provedores. Não há pesquisa de pessoas, dados vazados, varredura ou exploração de sistemas.
 
 ## Rotas
 | Rota | Acesso | Descrição |

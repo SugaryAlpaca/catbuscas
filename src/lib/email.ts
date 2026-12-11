@@ -18,8 +18,7 @@ export async function sendAccountEmail(input: { to: string; subject: string; tex
     cache: "no-store",
   });
   if (!response.ok) {
-    const body = await response.text();
-    console.error("transactional email provider rejected request", response.status, body.slice(0, 500));
+    console.error("transactional email provider rejected request", response.status);
     throw new Error("Não foi possível enviar o e-mail de confirmação.");
   }
 }
