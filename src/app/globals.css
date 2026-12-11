@@ -27,3 +27,4 @@
 .badge{padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;border:1px solid #2a3d5a;color:#9fb6d4}
 .badge-approved{color:#43d69a;border-color:#1f5a47}.badge-rejected,.badge-suspended{color:#ff8a8a;border-color:#5a2a2a}
 @media(max-width:800px){.request-card{flex-direction:column}.dash-top .nav-actions{gap:12px}}
+\n.form-success{margin:8px 0 0;color:#43d69a;font-size:12px;line-height:1.5}.legal-content{max-width:850px}.legal-content h2{font:600 19px 'Space Grotesk';margin:30px 0 8px}.legal-content p{max-width:780px;color:#aab9ce;font-size:13px;line-height:1.8}.auth-bottom a{color:#75b2ff}\n
