@@ -48,6 +48,20 @@ export async function resetPasswordAction(_prev: FormState, formData: FormData):
   return { ok: true, message: "Senha atualizada. Você já pode entrar com a nova senha." };
 }
 
+
+export async function requestVerificationEmailAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const limit = await checkRateLimit("verification-resend", 3, 60 * 60);
+  if (!limit.allowed) return { message: "Muitas solicitações. Tente novamente mais tarde." };
+  const parsed = emailSchema.safeParse(formData.get("email"));
+  if (!parsed.success) return { message: "Informe um e-mail válido." };
+  const user = await db.user.findUnique({ where: { email: parsed.data }, select: { id: true, name: true, email: true, emailVerifiedAt: true, status: true } });
+  if (user && !user.emailVerifiedAt && user.status !== "SUSPENDED") {
+    try { await issueAccountToken(user, "VERIFY_EMAIL"); }
+    catch (error) { console.error("verification resend failed", error); }
+  }
+  return { ok: true, message: "Se houver uma conta pendente de confirmação para esse e-mail, enviaremos um novo link." };
+}
+
 export async function verifyEmailAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const limit = await checkRateLimit("email-verification", 10, 60 * 60);
   if (!limit.allowed) return { message: "Muitas tentativas. Tente novamente mais tarde." };
