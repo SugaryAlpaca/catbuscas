@@ -1,7 +1,7 @@
-# PROJECT_NAME — Fase 1
+# Catbuscas
 
 Fundação de uma plataforma web com identidade dark e **acesso restrito com aprovação administrativa**.
-`PROJECT_NAME` é um nome provisório (troque via `NEXT_PUBLIC_APP_NAME`).
+Plataforma de pesquisa em fontes abertas e autorizadas, com acesso restrito e aprovação administrativa.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · CSS próprio · PostgreSQL · Prisma 7 · Lucide React · Zod
 
@@ -49,7 +49,7 @@ A confirmação de e-mail e a recuperação de senha usam a API do Resend. Confi
 | `/` | público | Página inicial |
 | `/solicitar-acesso` | público | Solicitação de cadastro (`PENDING`) |
 | `/login` | público | Login |
-| `/dashboard` | conta `APPROVED` | Painel (módulos ainda não implementados) |
+| `/dashboard` | conta `APPROVED` | Painel com quatro módulos |
 | `/admin` | `ADMIN` | Aprovação e gestão de contas |
 
 ## Segurança implementada
