@@ -43,12 +43,12 @@ A confirmação de e-mail e a recuperação de senha usam a API do Resend. Confi
 | `npm run db:cleanup` | Remove sessões/tokens/buckets expirados e auditoria fora do prazo |
 
 ## Módulos disponíveis
-- **Empresas:** consulta de cadastro de pessoa jurídica por CNPJ via BrasilAPI.
-- **OSINT:** consulta RDAP de domínios e atalhos para buscadores públicos.
-- **Validações:** verificações locais de CNPJ, e-mail e URL.
-- **Relatórios:** editor local com exportação Markdown.
+- **Empresas:** consulta de cadastro de pessoa jurídica por CNPJ via BrasilAPI, com exibição minimizada de dados empresariais e exportação JSON dos campos exibidos.
+- **OSINT:** consulta RDAP de domínios, eventos técnicos, status e servidores DNS, além de atalhos para buscadores públicos.
+- **Validações:** verificações locais de CNPJ numérico e alfanumérico, e-mail, URL e CEP.
+- **Relatórios:** editor estruturado com resumo, resultados, fontes, limitações e exportação Markdown.
 
-As consultas externas dependem da disponibilidade e dos termos dos provedores. Não há pesquisa de pessoas, dados vazados, varredura ou exploração de sistemas.
+O validador de CNPJ segue o formato alfanumérico de 14 posições (12 caracteres alfanuméricos e 2 dígitos verificadores), conforme a documentação da Receita Federal. Os CNPJs numéricos antigos continuam aceitos. Consulte [a documentação oficial do CNPJ alfanumérico](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico).\n\nAs consultas externas dependem da disponibilidade e dos termos dos provedores. Não há pesquisa de pessoas, dados vazados, varredura ou exploração de sistemas.
 
 ## Rotas
 | Rota | Acesso | Descrição |
