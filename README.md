@@ -20,7 +20,16 @@ npm run dev
 ```
 Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 
-## E-mail transacional\nA confirmação de e-mail e a recuperação de senha usam a API do Resend. Configure `APP_URL` com a URL pública HTTPS, `RESEND_API_KEY` e `EMAIL_FROM` com um domínio verificado no Resend. Sem essas variáveis, o envio não funciona e a aplicação não deve ser publicada como cadastro aberto.\n\n## Segurança da conta\n- Novos cadastros precisam confirmar o e-mail antes de serem aprovados.\n- Links de confirmação expiram em 24 horas e links de recuperação em 30 minutos; ambos são de uso único.\n- A troca e recuperação de senha encerram todas as sessões existentes.\n- A política em `/privacidade` é um modelo inicial: preencher controlador, contato, bases legais, fornecedores e prazos reais antes de produção.\n\n## Scripts
+## E-mail transacional
+A confirmação de e-mail e a recuperação de senha usam a API do Resend. Configure `APP_URL` com a URL pública HTTPS, `RESEND_API_KEY` e `EMAIL_FROM` com um domínio verificado no Resend. Sem essas variáveis, o envio não funciona e a aplicação não deve ser publicada como cadastro aberto.
+
+## Segurança da conta
+- Novos cadastros precisam confirmar o e-mail antes de serem aprovados.
+- Links de confirmação expiram em 24 horas e links de recuperação em 30 minutos; ambos são de uso único.
+- A troca e recuperação de senha encerram todas as sessões existentes.
+- A política em `/privacidade` é um modelo inicial: preencher controlador, contato, bases legais, fornecedores e prazos reais antes de produção.
+
+## Scripts
 | Comando | O que faz |
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js (o `build` roda `prisma generate` antes) |
@@ -28,7 +37,8 @@ Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 | `npm run db:migrate` | Cria/aplica migrações em desenvolvimento |
 | `npm run db:deploy` | Aplica migrações existentes |
 | `npm run db:seed` | Cria/promove o administrador inicial |
-| `npm run db:studio` | Prisma Studio |\n| `npm run db:cleanup` | Remove sessões/tokens/buckets expirados e auditoria fora do prazo |
+| `npm run db:studio` | Prisma Studio |
+| `npm run db:cleanup` | Remove sessões/tokens/buckets expirados e auditoria fora do prazo |
 
 ## Rotas
 | Rota | Acesso | Descrição |
