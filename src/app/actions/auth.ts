@@ -106,5 +106,5 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
       throw error;
     }
   }
-  return REQUEST_RECEIVED;
+  return verificationEmailSent ? REQUEST_RECEIVED : {\n    ok: true,\n    message: "Solicitação recebida. Se o envio automático não funcionar, abra a página de confirmação e solicite o reenvio do link.",\n  };
 }
