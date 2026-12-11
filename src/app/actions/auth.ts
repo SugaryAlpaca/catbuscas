@@ -102,6 +102,9 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
       await issueAccountToken(created, "VERIFY_EMAIL");
     } catch (error) {
       console.error("verification email failed", error);
+      return {
+        message: "Sua solicitação foi registrada, mas não conseguimos enviar o e-mail de confirmação. A equipe técnica foi avisada; tente solicitar o reenvio mais tarde.",
+      };
     }
   } catch (error) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
