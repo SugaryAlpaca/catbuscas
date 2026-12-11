@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { useActionState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { requestAccessAction } from "@/app/actions/auth";
 import type { FormState } from "@/lib/validation";
@@ -25,16 +25,7 @@ export function RequestAccessForm() {
 
   const e = state.fieldErrors ?? {};
   return (
-    <form
-      className="auth-form"
-      // Submissão manual: o `action={fn}` do React 19 limpa todos os campos após cada resposta,
-      // fazendo o usuário perder o que digitou quando há erro de validação.
-      onSubmit={(e) => {
-        e.preventDefault();
-        const data = new FormData(e.currentTarget);
-        startTransition(() => action(data));
-      }}
-    >
+    <form className="auth-form" action={action}>
       <label htmlFor="name">Nome</label>
       <input id="name" name="name" type="text" placeholder="Seu nome" autoComplete="name" required maxLength={120} />
       <FieldError errors={e.name} />

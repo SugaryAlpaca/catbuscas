@@ -19,6 +19,11 @@ enum UserRole {
   ADMIN
 }
 
+enum AccountTokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
 model User {
   id           String     @id @default(cuid())
   name         String
@@ -30,11 +35,13 @@ model User {
   role         UserRole   @default(USER)
   reviewedAt   DateTime?
   reviewedById String?
+  emailVerifiedAt DateTime?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
   sessions  Session[]
   auditLogs AuditLog[]
+  accountTokens AccountToken[]
 
   @@index([status, createdAt])
 }
@@ -64,4 +71,29 @@ model AuditLog {
 
   @@index([userId, createdAt])
   @@index([action, createdAt])
+}
+
+/// Buckets persistentes e atômicos; o identificador é HMAC, nunca o IP bruto.
+model RateLimitBucket {
+  key       String   @id
+  count     Int      @default(0)
+  resetAt   DateTime
+  updatedAt DateTime @updatedAt
+
+  @@index([resetAt])
+}
+
+/// Tokens de uso único para confirmação de e-mail e recuperação de senha.
+model AccountToken {
+  id        String              @id @default(cuid())
+  tokenHash String              @unique
+  purpose   AccountTokenPurpose
+  userId    String
+  expiresAt DateTime
+  consumedAt DateTime?
+  createdAt DateTime            @default(now())
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
 }

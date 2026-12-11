@@ -9,7 +9,11 @@ export type AuditAction =
   | "LOGOUT"
   | "USER_APPROVED"
   | "USER_REJECTED"
-  | "USER_SUSPENDED";
+  | "USER_SUSPENDED"
+  | "EMAIL_VERIFIED"
+  | "LOGIN_BLOCKED_UNVERIFIED"
+  | "PASSWORD_RESET"
+  | "PASSWORD_CHANGED";
 
 export async function audit(action: AuditAction, userId?: string | null, detail?: string) {
   try {

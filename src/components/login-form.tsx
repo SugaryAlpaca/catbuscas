@@ -24,6 +24,7 @@ export function LoginForm() {
       <label htmlFor="password">Senha</label>
       <input id="password" name="password" type="password" placeholder="Sua senha" autoComplete="current-password" required />
       {state.message && <p className="form-error" role="alert">{state.message}</p>}
+      <p className="auth-bottom"><a href="/esqueci-senha">Esqueci minha senha</a></p>
       <button className="button full" type="submit" disabled={pending}>
         {pending ? "Entrando..." : "Entrar"}
       </button>

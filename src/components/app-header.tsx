@@ -9,6 +9,8 @@ export function AppHeader({ name, isAdmin }: { name: string; isAdmin: boolean })
       <Brand />
       <div className="nav-actions">
         <span className="status"><i /> {name}</span>
+        <Link className="text-link" href="/conta">Conta</Link>
+        <Link className="text-link" href="/privacidade">Privacidade</Link>
         {isAdmin && (
           <Link className="text-link admin-link" href="/admin"><ShieldCheck size={14} /> Administração</Link>
         )}

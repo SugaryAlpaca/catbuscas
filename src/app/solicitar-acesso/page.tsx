@@ -15,6 +15,7 @@ export default function RequestAccessPage() {
         <h1>Solicitar acesso</h1>
         <p className="muted">Envie uma solicitação. A equipe administrativa avaliará o cadastro.</p>
         <RequestAccessForm />
+        <p className="muted">Ao solicitar acesso, consulte nosso <Link href="/privacidade">aviso de privacidade</Link>.</p>
         <div className="notice"><ShieldCheck size={17}/><span>Não envie documentos pessoais ou dados sensíveis neste formulário.</span></div>
         <p className="auth-bottom">Já possui conta? <Link href="/login">Entrar</Link></p>
       </section>
