@@ -5,12 +5,18 @@ import { Prisma } from "@/generated/prisma/client";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { burnPasswordCheck, hashPassword, verifyPassword } from "@/lib/password";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { createSession, destroySession, getCurrentUser } from "@/lib/session";
 import { loginSchema, requestAccessSchema, type FormState } from "@/lib/validation";
 
 const GENERIC_LOGIN_ERROR = "E-mail ou senha inválidos.";
 
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const limit = await checkRateLimit("login", 10, 15 * 60);
+  if (!limit.allowed) {
+    return { message: "Muitas tentativas. Aguarde alguns minutos antes de tentar novamente." };
+  }
+
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -31,7 +37,6 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
     return { message: GENERIC_LOGIN_ERROR };
   }
 
-  // Só depois de provar a senha informamos o estado da conta.
   if (user.status !== "APPROVED") {
     await audit("LOGIN_BLOCKED_STATUS", user.id, user.status);
     const messages = {
@@ -61,6 +66,11 @@ const REQUEST_RECEIVED: FormState = {
 };
 
 export async function requestAccessAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const limit = await checkRateLimit("access-request", 5, 60 * 60);
+  if (!limit.allowed) {
+    return { message: "Muitas solicitações deste endereço. Tente novamente mais tarde." };
+  }
+
   const parsed = requestAccessSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
@@ -75,8 +85,6 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
     };
   }
   const { name, email, purpose, password } = parsed.data;
-
-  // Hash sempre calculado: tempo de resposta igual para e-mail novo ou já cadastrado.
   const passwordHash = await hashPassword(password);
 
   try {
@@ -86,7 +94,6 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
     });
     await audit("ACCESS_REQUESTED", created.id);
   } catch (error) {
-    // E-mail já cadastrado: resposta idêntica, sem revelar a existência da conta.
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
       throw error;
     }
