@@ -5,7 +5,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { burnPasswordCheck, hashPassword, verifyPassword } from "@/lib/password";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";\nimport { issueAccountToken } from "@/lib/account-tokens";
 import { createSession, destroySession, getCurrentUser } from "@/lib/session";
 import { loginSchema, requestAccessSchema, type FormState } from "@/lib/validation";
 
@@ -37,7 +37,7 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
     return { message: GENERIC_LOGIN_ERROR };
   }
 
-  if (user.status !== "APPROVED") {
+  if (!user.emailVerifiedAt) {\n    await audit("LOGIN_BLOCKED_UNVERIFIED", user.id);\n    return { message: "Confirme seu e-mail pelo link enviado antes de entrar." };\n  }\n\n  if (user.status !== "APPROVED") {
     await audit("LOGIN_BLOCKED_STATUS", user.id, user.status);
     const messages = {
       PENDING: "Sua solicitação ainda está em análise pela equipe administrativa.",
@@ -62,7 +62,7 @@ export async function logoutAction(): Promise<void> {
 const REQUEST_RECEIVED: FormState = {
   ok: true,
   message:
-    "Solicitação recebida. Quando a análise for concluída, você poderá entrar com o e-mail e a senha cadastrados.",
+    "Solicitação recebida. Enviamos um link de confirmação para seu e-mail. Confirme o endereço; depois, a equipe administrativa analisará o cadastro.",
 };
 
 export async function requestAccessAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -90,9 +90,9 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
   try {
     const created = await db.user.create({
       data: { name, email, purpose, passwordHash, status: "PENDING", role: "USER" },
-      select: { id: true },
+      select: { id: true, name: true, email: true },
     });
-    await audit("ACCESS_REQUESTED", created.id);
+    await audit("ACCESS_REQUESTED", created.id);\n    try { await issueAccountToken(created, "VERIFY_EMAIL"); }\n    catch (error) { console.error("verification email failed", error); }
   } catch (error) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
       throw error;
