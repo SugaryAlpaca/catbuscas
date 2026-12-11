@@ -28,7 +28,7 @@ Gere um segredo com `openssl rand -base64 48` e coloque em `AUTH_SECRET`.
 | `npm run db:migrate` | Cria/aplica migrações em desenvolvimento |
 | `npm run db:deploy` | Aplica migrações existentes |
 | `npm run db:seed` | Cria/promove o administrador inicial |
-| `npm run db:studio` | Prisma Studio |
+| `npm run db:studio` | Prisma Studio |\n| `npm run db:cleanup` | Remove sessões/tokens/buckets expirados e auditoria fora do prazo |
 
 ## Rotas
 | Rota | Acesso | Descrição |
