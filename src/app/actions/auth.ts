@@ -93,18 +93,26 @@ export async function requestAccessAction(_prev: FormState, formData: FormData):
   const { name, email, purpose, password } = parsed.data;
   const passwordHash = await hashPassword(password);
 
+  let verificationEmailSent = false;
   try {
     const created = await db.user.create({
       data: { name, email, purpose, passwordHash, status: "PENDING", role: "USER" },
       select: { id: true, name: true, email: true },
     });
     await audit("ACCESS_REQUESTED", created.id);
-    try { await issueAccountToken(created, "VERIFY_EMAIL"); }
-    catch (error) { console.error("verification email failed", error); }
+    try {
+      await issueAccountToken(created, "VERIFY_EMAIL");
+      verificationEmailSent = true;
+    } catch (error) {
+      console.error("verification email failed", error);
+    }
   } catch (error) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
       throw error;
     }
   }
-  return verificationEmailSent ? REQUEST_RECEIVED : {\n    ok: true,\n    message: "Solicitação recebida. Se o envio automático não funcionar, abra a página de confirmação e solicite o reenvio do link.",\n  };
+  return verificationEmailSent ? REQUEST_RECEIVED : {
+    ok: true,
+    message: "Solicitação recebida. Se o envio automático não funcionar, abra a página de confirmação e solicite o reenvio do link.",
+  };
 }
