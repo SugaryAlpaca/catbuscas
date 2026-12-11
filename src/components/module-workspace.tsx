@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 
 type ModuleKey = "empresas" | "osint" | "validacoes" | "relatorios";
@@ -54,7 +55,7 @@ export function ModuleWorkspace({ moduleKey, title, description }: {
     catch { return false; }
   }, [url]);
 
-  async function lookupCompany(event: React.FormEvent<HTMLFormElement>) {
+  async function lookupCompany(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setCompany(null); setCompanyError("");
     const clean = digits(cnpj);
     if (!validCnpj(clean)) { setCompanyError("Digite um CNPJ válido, com 14 dígitos."); return; }
@@ -68,7 +69,7 @@ export function ModuleWorkspace({ moduleKey, title, description }: {
     finally { setCompanyLoading(false); }
   }
 
-  async function lookupDomain(event: React.FormEvent<HTMLFormElement>) {
+  async function lookupDomain(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setDomainInfo(null); setDomainError("");
     const clean = normalizeDomain(domain);
     if (!clean) { setDomainError("Informe um domínio válido, como exemplo.com.br."); return; }
